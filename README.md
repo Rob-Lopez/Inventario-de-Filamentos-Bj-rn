@@ -1,39 +1,47 @@
-# Filamentos 3D — v3.1 Alfa
+# Filamentos 3D · v4.0 Beta
 
-PWA personal para iPhone, iPad, Mac, Android y Windows. Conserva el inventario IndexedDB, los perfiles separados por cuenta Google, la sincronización manual con Firebase, la interfaz ES/DE/EN, las fotografías, el OCR, los catálogos, las plantillas y la exportación PDF.
+Actualización de la v3.1 Alfa para la misma dirección de GitHub Pages. Incluye la aplicación completa en español, alemán e inglés.
 
-## Novedad v3.1 Alfa
+## Actualización
 
-- En pantallas estrechas, la cabecera y los controles de sincronización se distribuyen en varias filas para que quepan en el ancho del celular. La vista de escritorio conserva su distribución.
-- Se conserva el selector Lista/Cuadrícula y el ajuste de columnas también en Solo visualización.
+1. En la aplicación actual, guarda una copia JSON desde **Copia de seguridad** antes de actualizar y publica cualquier cambio pendiente del dispositivo Master.
+2. Descomprime el ZIP. Sube **el contenido de la carpeta** a la misma ubicación donde está el archivo `index.html` actual, incluida la carpeta `assets`. Conserva tu configuración de Firebase si la modificaste después de la v3.1 Alfa. No hace falta cambiar las reglas de Firebase.
+3. Abre la dirección habitual con conexión. Si aún aparece la versión anterior, cierra las pestañas de la aplicación y vuelve a abrirla. Confirma que se lee **v4.0 Beta** en cada dispositivo antes de publicar cambios. Los clientes anteriores desconocen el historial de piezas.
+4. El inventario se lee de la misma base local. Las impresoras empiezan vacías y el historial de piezas se llena con tus propias impresiones.
 
-## Sincronización y diagnóstico
+## Cargar filamentos
 
-En Safari, las lecturas REST de Firebase reintentan hasta tres veces si falla fetch. Si persiste un fallo de red, se intenta la misma lectura mediante XMLHttpRequest. Esta alternativa se usa solo en Safari; Android y Windows conservan su ruta habitual. Si falla la lectura del listado de copias antiguas, el error se registra y la publicación del inventario continúa.
+En **Inventario**, el código de color del fabricante admite letras, números y ceros iniciales. Puedes elegir un código guardado o escribir uno. El color visual se configura por separado. Las fichas con códigos distintos permanecen separadas.
 
-## Novedades v3.1
+Abre **Filamentos en uso** y selecciona la impresora. Cada una conserva sus propias posiciones.
 
-- Actualización manual desde la nube, con opciones claras cuando hay cambios locales pendientes; no combina inventarios. El dispositivo Master vuelve a permitir editar y guardar.
-- Modo Solo visualización por defecto y modo Master activado expresamente en el dispositivo autorizado; el ajuste se guarda por dispositivo. La protección local bloquea las acciones de edición y publicación en el dispositivo marcado como Solo visualización; el selector no impone un bloqueo global entre dispositivos.
-- Vista simplificada con filtros y selector Lista/Cuadrícula, además de accesos para volver a la vista completa o actualizar desde Firebase.
-- El historial automático conserva como máximo las 20 copias más recientes. Cada copia se identifica por fecha y cantidad de filamentos; no hay selector de retención ni opción de combinar inventarios.
-- Se pueden guardar fichas de filamento vacías. Se asigna fecha de creación automáticamente; al añadir un rollo, su fecha de compra empieza en hoy y se puede cambiar.
-- La ficha vacía puede editarse luego y permanece separada de otras fichas vacías.
+| Impresora | Distribución |
+| --- | --- |
+| P3C | 2, 4 y 6 arriba. 1, 3, 5 y 7 abajo. |
+| H3C | 2, 4, 6 y 8 arriba. 1, 3, 5, 7 y 9 abajo. |
+| X2D | Cuatro posiciones en línea en el AMS 2 Pro. |
+| A1 | Cuatro posiciones en el AMS Lite. |
 
-## Historial de errores
+Toca una posición para filtrar por fabricante, material y código. Elige un filamento del inventario o usa **Vaciar posición** para retirarlo de esa impresora. El total que aparece arriba es el peso restante acumulado de todas las bobinas de esa ficha. Solo se modifica desde Inventario.
 
-El botón ⚠ de la barra superior abre el historial local. Registra errores JavaScript, promesas no controladas y fallos HTTP/de red de Google, Firebase y recursos de la aplicación. Cada registro incluye fecha, método y servidor cuando aplica, estado `online`, versión y navegador. Se conservan hasta 300 eventos. El historial no se sincroniza ni se publica en Firebase; se puede descargar como JSON o borrar desde la ventana.
+Pulsa **+** en una posición cargada para seleccionar datos disponibles de su ficha, añadir una nota o indicar un código específico para esa posición. Se propondrán en las próximas piezas mientras se conserve esa carga.
 
-Las lecturas GET de Firebase reintentan hasta tres veces ante fallos de red transitorios y respuestas HTTP temporales. Las escrituras no se repiten automáticamente. Un error de lectura no sustituye los datos locales.
+## Guardar y repetir una pieza
 
-## Publicar en GitHub Pages
+1. Con la impresora seleccionada, pulsa **Registrar pieza**. Ponle un nombre y revisa la fecha. Puedes adjuntar una foto desde la galería o tomarla con la cámara si tu dispositivo lo permite.
+2. Marca las posiciones usadas. Los gramos son opcionales y admiten coma o punto decimal. **+** permite ajustar el código, los datos adicionales y las notas para esta impresión.
+3. Pulsa **Guardar pieza**. Si repetiste el mismo filamento y código en varias posiciones, la ficha agrupa los gramos y muestra los números de posición. Cuando falten pesos verás la suma parcial de los anotados. El registro no descuenta material.
+4. En **Piezas**, abre la ficha y pulsa **Exportar historial de pieza** y después **Descargar PNG**. La imagen incluye la foto cuando la hay, los materiales, las posiciones y los detalles seleccionados. Si cambias el inventario más adelante, las fichas anteriores conservan la información original.
 
-1. Descomprime el ZIP y copia el contenido en la raíz del repositorio de GitHub Pages.
-2. Conserva `firebase-config.js` de la base v3.1 Beta; no necesita cambios para esta actualización.
-3. Publica y abre la aplicación con Internet. La caché nueva del service worker actualiza los recursos.
-4. En iPhone, iPad y Mac, abre **Historial de errores** después de reproducir el fallo y descarga el registro JSON para revisar los eventos.
+## Guardado y sincronización
 
-El modo del dispositivo y la vista simplificada se guardan localmente; no se sincronizan con las otras cuentas o dispositivos. La app carga el inventario local antes de iniciar la comprobación de Firebase. El registro de errores usa una base IndexedDB separada.
+El modo **Master** permite modificar el inventario, las impresoras y las piezas. **Solo visualización** permite consultar y exportar las piezas, cambiar de impresora y ajustar la vista del inventario, incluido el número de columnas.
 
-## v3.1
-Los menús de sincronización y del historial ahora usan opciones pulsables, sin pedir escribir números o letras. Se actualizaron los colores de los botones y el botón de copia de seguridad muestra su nombre.
+Las fotografías de las piezas se comprimen en el dispositivo y se guardan en la misma cuenta que el inventario. Para compartir las cargas y las piezas entre dispositivos, usa **Guardar en la nube** desde Inventario y **Actualizar desde la nube** en el otro dispositivo. El estado al pie de las nuevas páginas te devuelve a los controles de sincronización.
+
+El JSON de esta versión incluye cargas, fotos y piezas. Al importar un JSON anterior se conservan las piezas locales y las cargas que sigan vinculadas a fichas del inventario restaurado. La exportación PNG sirve para consultar la pieza fuera de la aplicación. Para restaurar datos utiliza el JSON.
+
+
+## Diagnóstico
+
+El botón ⚠ abre el historial de errores del dispositivo y permite descargarlo como JSON. Este registro se mantiene separado del inventario y de las piezas. La sincronización conserva la cuenta y el historial de copias de Firebase de la versión anterior.

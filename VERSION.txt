@@ -1,7 +1,15 @@
-Filamentos 3D — v3.1 Alfa
-Base: Filamentos 3D v3.1 Beta
-Novedad: diseño adaptable para celular; los controles superiores y de sincronización se ordenan en varias filas para evitar desplazamiento horizontal. La vista de computadora conserva su distribución.
-Se conservan todas las funciones y datos de la versión base, incluido el selector Lista/Cuadrícula y el ajuste de columnas también en Solo visualización.
-Firebase: se conserva REST, estructura de datos y aislamiento por UID.
-Preferencias Master/Solo visualización y vista simplificada: locales a cada dispositivo; no hay bloqueo global de otros dispositivos Master.
-PWA cache: filamentos-v3.1-alfa-2
+Filamentos 3D — v4.0 Beta
+25 de diciembre de 2026
+Base del proyecto — v3.1 Alfa
+
+• Inventario con código de color del fabricante independiente del color visual.
+• Filamentos en uso con P3C, H3C, X2D con AMS 2 Pro y A1 con AMS Lite.
+• Stock restante acumulado de todas las bobinas de cada ficha.
+• Botón + para seleccionar datos de inventario y añadir notas.
+• Historial de piezas con foto, posiciones, códigos y gramos opcionales.
+• Ficha descargable en PNG.
+• Guardado local, copia JSON y sincronización manual por cuenta.
+• Interfaz en español, alemán e inglés.
+
+La carpeta contiene la aplicación completa para GitHub Pages.
+Consulta README.md para actualizar desde la v3.1 Alfa.
